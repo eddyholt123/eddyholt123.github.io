@@ -4,229 +4,892 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Eddy Holt — PhD Researcher, Carbon Capture</title>
-<meta name="description" content="Eddy Holt — PhD Researcher at the University of Bath, EPSRC Centre for Doctoral Training in Green Industrial Futures. Research in CVD-synthesised membranes for CO₂ capture.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<meta name="description" content="Eddy Holt — chemical engineering PhD researcher at the University of Bath, EPSRC Centre for Doctoral Training in Green Industrial Futures. CVD graphene membranes for CO₂ capture.">
+<meta property="og:title" content="Eddy Holt — PhD Researcher, Carbon Capture">
+<meta property="og:description" content="CVD graphene membranes for CO₂ capture. University of Bath.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://eddyholt.com/">
+<meta name="theme-color" content="#06070b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230b0d10'/%3E%3Cpath d='M16 5l9.5 5.5v11L16 27l-9.5-5.5v-11z' fill='none' stroke='%23b69cff' stroke-width='2.5'/%3E%3C/svg%3E">
+<script>document.documentElement.classList.add('js');</script>
 <style>
   :root {
-    --bg: #050607;
-    --text: #f1f3f6;
-    --muted: #b4bcc6;
-    --steel: #8d98a5;
-    --plasma: #b69cff;
+    /* dark parts */
+    --bg: #06070b;
+    --text: #e8ebef;
+    --steel: #98a3b0;
     --line: rgba(255, 255, 255, 0.14);
-    --linkedin: #2f9bf4;
-    --researchgate: #00ccbb;
-    --orcid: #a6ce39;
-    --email: #f4736a;
-    --shade: 0;
+    --violet: #b69cff;
+    --co2: #ff8d6b;
+    --n2: #84a9f7;
+    /* paper parts */
+    --paper: #f6f3ec;
+    --ink: #1c1b18;
+    --muted: #6b675e;
+    --rule: #d9d3c5;
+    --accent: #54399e;
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --mono: ui-monospace, "Cascadia Code", "SF Mono", Consolas, Menlo, monospace;
   }
   * { margin: 0; padding: 0; box-sizing: border-box; }
-  html { background: var(--bg); scroll-behavior: smooth; }
-  body {
-    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    color: var(--text);
-    line-height: 1.7;
-    overflow-x: hidden;
-  }
+  html { scroll-behavior: smooth; background: var(--paper); }
+  body { color: var(--ink); font-family: var(--serif); font-size: 1.125rem; line-height: 1.65; }
+  canvas { display: block; }
+  button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--violet); outline-offset: 3px; }
 
-  /* fixed video background, darkens as you scroll */
-  .bg-video { position: fixed; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; pointer-events: none; background: #000; }
-  .bg-shade {
-    position: fixed; inset: 0; z-index: -1; pointer-events: none;
-    background:
-      radial-gradient(ellipse at 50% 50%, rgba(5, 6, 7, 0.55) 0%, rgba(5, 6, 7, 0.82) 100%),
-      rgba(5, 6, 7, calc(var(--shade) * 0.5));
-  }
+  .mono { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--steel); }
+  .mono b { color: var(--violet); font-weight: 500; }
+  .label { font-family: var(--sans); font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
 
-  .mono {
-    font-family: "JetBrains Mono", ui-monospace, Consolas, monospace;
-    font-size: 0.72rem;
-    letter-spacing: 0.22em;
-    text-transform: uppercase;
-    color: var(--steel);
-  }
+  /* ---------- hero ---------- */
+  .hero { position: relative; min-height: 100vh; min-height: 100svh; display: flex; align-items: center; overflow: hidden; background: var(--bg); color: var(--text); font-family: var(--sans); }
+  .hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .hero::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, rgba(6, 7, 11, 0.88) 0, rgba(6, 7, 11, 0.64) 30%, rgba(6, 7, 11, 0) 58%), linear-gradient(0deg, rgba(6, 7, 11, 0.7) 0, rgba(6, 7, 11, 0) 14%), linear-gradient(180deg, rgba(6, 7, 11, 0.8) 0, rgba(6, 7, 11, 0) 13%); }
+  .hero.no3d { background: var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='45' height='78'%3E%3Cpath d='M22.5 0v13L0 26v26l22.5 13v13M22.5 13L45 26v26L22.5 65' fill='none' stroke='%23454f60'/%3E%3C/svg%3E"); }
+  .no3d canvas { display: none; }
+  .hero-wrap { position: relative; z-index: 1; width: 100%; max-width: 1080px; margin: 0 auto; padding: 5rem 24px; }
+  .top { position: absolute; top: 0; left: 0; right: 0; z-index: 2; }
+  .top .hero-wrap { display: flex; justify-content: space-between; gap: 0.6rem 1rem; flex-wrap: wrap; padding-top: 22px; padding-bottom: 0; }
+  .top nav { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; }
+  .top a { color: inherit; text-decoration: none; }
+  .top a:hover { color: var(--violet); }
+  h1 { font-weight: 700; font-size: clamp(3.2rem, 11vw, 8rem); line-height: 0.92; letter-spacing: -0.045em; margin-top: 1.2rem; }
+  .lede { margin-top: 1.6rem; max-width: 30ch; font-size: clamp(1.1rem, 2.2vw, 1.4rem); line-height: 1.4; }
+  .lede em { font-style: normal; color: var(--co2); }
+  .legend { position: absolute; z-index: 1; right: 24px; bottom: 22px; display: flex; flex-wrap: wrap; gap: 0.3rem 1.6rem; color: #b3bcc7; }
+  .legend i { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 0.55rem; background: var(--co2); }
+  .legend i.n2 { background: var(--n2); }
+  .no3d .legend { display: none; }
 
-  /* corner markers, like a technical drawing */
-  .frame { position: fixed; inset: 18px; pointer-events: none; z-index: 5; }
-  .frame i { position: absolute; width: 22px; height: 22px; border: 1px solid var(--line); }
-  .frame i:nth-child(1) { top: 0; left: 0; border-right: 0; border-bottom: 0; }
-  .frame i:nth-child(2) { top: 0; right: 0; border-left: 0; border-bottom: 0; }
-  .frame i:nth-child(3) { bottom: 0; left: 0; border-right: 0; border-top: 0; }
-  .frame i:nth-child(4) { bottom: 0; right: 0; border-left: 0; border-top: 0; }
+  /* ---------- paper ---------- */
+  .page, footer { max-width: 920px; margin: 0 auto; padding: 0 24px; }
+  .page a { color: var(--accent); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+  .page a:hover { text-decoration-thickness: 2px; }
+  .page :focus-visible { outline-color: var(--accent); }
 
-  section {
-    min-height: 100vh;
-    min-height: 100svh;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    padding: 5rem 1.5rem;
-  }
+  .about, .page section { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 1.5rem; border-bottom: 1px solid var(--rule); }
+  .page section:last-child { border-bottom: 0; }
+  .about { padding: 3rem 0; }
+  .about .label { padding-top: 0.35rem; }
+  .about p + p { margin-top: 0.8rem; }
+  section { scroll-margin-top: 1rem; }
+  .page section { padding: 3.2rem 0; }
+  .num { font-family: var(--sans); font-size: 0.72rem; letter-spacing: 0.14em; color: var(--muted); padding-top: 0.75rem; }
+  h2 { font-weight: 500; font-size: 1.7rem; line-height: 1.2; margin-bottom: 1rem; }
+  .page p { max-width: 62ch; }
+  .page p + p { margin-top: 0.9rem; }
 
-  /* ---------- hero: name + links at the centre ---------- */
-  .hero { align-items: center; text-align: center; position: relative; }
-  h1 {
-    font-family: "Fraunces", Georgia, serif;
-    font-weight: 600;
-    font-size: clamp(3rem, 11vw, 7.5rem);
-    line-height: 0.95;
-    letter-spacing: -0.03em;
-    text-shadow: 0 4px 40px rgba(0, 0, 0, 0.7);
-  }
-  .tagline {
-    font-family: "Fraunces", Georgia, serif;
-    font-style: italic;
-    font-weight: 500;
-    font-size: clamp(1.05rem, 2.4vw, 1.45rem);
-    color: var(--plasma);
-    margin-top: 1rem;
-    text-shadow: 0 2px 14px rgba(0, 0, 0, 0.9);
-  }
-  .links-heading { margin: 3rem 0 1.1rem; }
-  .links {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 0.8rem;
-    width: min(100%, 780px);
-  }
-  .links a {
-    --c: var(--plasma);
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 1.6rem;
-    padding: 1rem 1.1rem 1.1rem;
-    text-align: left;
-    text-decoration: none;
-    color: var(--text);
-    font-weight: 500;
-    font-size: 1.02rem;
-    border: 1px solid var(--line);
-    border-top: 2px solid var(--c);
-    background: rgba(10, 12, 15, 0.55);
-    -webkit-backdrop-filter: blur(6px);
-    backdrop-filter: blur(6px);
-    transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
-  }
-  .links a .num { color: var(--c); letter-spacing: 0.18em; }
-  .links a .arrow { position: absolute; top: 0.85rem; right: 1rem; color: var(--steel); transition: transform 0.2s ease, color 0.2s ease; }
-  .links a:hover, .links a:focus-visible {
-    transform: translateY(-4px);
-    background: rgba(16, 19, 24, 0.8);
-    box-shadow: 0 14px 40px -18px var(--c);
-    outline: none;
-  }
-  .links a:hover .arrow, .links a:focus-visible .arrow { transform: translate(3px, -3px); color: var(--c); }
-  .links a.linkedin { --c: var(--linkedin); }
-  .links a.researchgate { --c: var(--researchgate); }
-  .links a.orcid { --c: var(--orcid); }
-  .links a.email { --c: var(--email); }
+  dl.themes { margin-top: 1.6rem; border-top: 1px solid var(--rule); max-width: 40rem; }
+  dl.themes div { display: grid; grid-template-columns: 9.5rem 1fr; gap: 1rem; padding: 0.9rem 0; border-bottom: 1px solid var(--rule); }
+  dl.themes dt { font-style: italic; color: var(--accent); }
+  dl.themes dd { font-size: 1.02rem; }
 
-  .scroll-cue {
-    margin-top: 2.8rem;
-    display: flex; flex-direction: column; align-items: center; gap: 0.6rem;
-    text-decoration: none;
-  }
-  .scroll-cue::after {
-    content: ""; width: 1px; height: 38px;
-    background: linear-gradient(var(--plasma), transparent);
-    animation: drip 2s ease-in-out infinite;
-    transform-origin: top;
-  }
-  @keyframes drip { 0% { transform: scaleY(0); opacity: 1; } 70% { transform: scaleY(1); opacity: 1; } 100% { transform: scaleY(1); opacity: 0; } }
+  /* Fig. 1 */
+  .pore { margin: 2.2rem 0 2.4rem; display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 0 1.6rem; align-items: center; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); padding: 1.2rem 0 1.3rem; }
+  .pore .frame { position: relative; aspect-ratio: 1.08; }
+  .pore canvas, .pore svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .js .pore svg { display: none; }
+  .js .pore.no3d svg { display: block; }
+  .pore.twelve .three { opacity: 0.16; }
+  html:not(.js) .pore canvas, html:not(.js) .switch { display: none; }
+  .pore h3 { font-weight: 500; font-style: italic; font-size: 1.25rem; line-height: 1.25; }
+  .switch { display: inline-flex; margin: 1rem 0 1.3rem; border: 1px solid var(--accent); border-radius: 3px; font-family: var(--sans); font-size: 0.86rem; line-height: 1.2; }
+  .switch button { padding: 0.62rem 0.85rem; color: var(--accent); }
+  .switch button[aria-pressed="true"] { background: var(--accent); color: #fff; }
+  .state b { display: block; font-weight: 400; font-size: 4.4rem; line-height: 1; letter-spacing: -0.03em; font-variant-numeric: lining-nums; }
+  .state .label { margin: 0.5rem 0 0.7rem; }
+  .state p { line-height: 1.5; }
+  .js .state:not(.on) { display: none; }
+  .state + .state { margin-top: 1.2rem; }
+  .js .state + .state { margin-top: 0; }
+  figcaption { grid-column: 1 / -1; margin-top: 1rem; font-size: 0.92rem; line-height: 1.5; color: var(--muted); }
+  figcaption b { color: var(--ink); font-weight: 600; }
 
-  /* ---------- scrolling panels ---------- */
-  .panel { max-width: 1040px; margin: 0 auto; width: 100%; }
-  .panel .inner { max-width: 620px; border-left: 1px solid var(--line); padding-left: clamp(1.1rem, 3vw, 2rem); }
-  .panel.right .inner { margin-left: auto; }
-  .panel .mono b { color: var(--plasma); font-weight: 500; }
-  .panel p.body {
-    margin-top: 1.2rem;
-    font-size: clamp(1.1rem, 2.1vw, 1.42rem);
-    line-height: 1.6;
-    color: var(--text);
-    text-shadow: 0 2px 16px rgba(0, 0, 0, 0.85);
-  }
+  .empty { border: 1px dashed #bfb8a6; padding: 1.3rem 1.4rem; color: var(--muted); font-style: italic; }
 
-  footer { text-align: center; padding: 0 1.5rem 3rem; }
+  ul.contact { list-style: none; max-width: 34rem; margin-top: 1.4rem; }
+  ul.contact li { display: flex; justify-content: space-between; gap: 1rem; padding: 0.7rem 0; border-bottom: 1px solid var(--rule); }
+  ul.contact li:first-child { border-top: 1px solid var(--rule); }
+  ul.contact span { font-family: var(--sans); font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); align-self: center; }
 
-  /* reveal on scroll */
-  .reveal { opacity: 0; transform: translateY(26px); transition: opacity 0.8s ease, transform 0.8s ease; }
-  .reveal.in { opacity: 1; transform: none; }
+  footer { padding-bottom: 3rem; }
+  footer::before { content: ""; display: block; margin-bottom: 2rem; border-top: 1px solid var(--rule); }
 
-  @media (max-width: 700px) {
-    .links { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .links a { gap: 1.1rem; }
-    .panel.right .inner { margin-left: 0; }
-    .frame { inset: 10px; }
+  /* ---------- structures ---------- */
+  .band { background: #06080b; color: var(--text); }
+  .band .wide { max-width: 1240px; margin: 0 auto; padding: 4rem 24px 4.5rem; display: grid; grid-template-columns: 340px minmax(0, 1fr); grid-template-rows: auto 1fr; gap: 1.6rem 2.6rem; }
+  .band .num { color: var(--steel); padding: 0 0 0.4rem; }
+  .band .intro p + h2 + p { color: #b9c1cb; line-height: 1.55; }
+  .viewer { grid-column: 2; grid-row: 1 / 3; position: relative; align-self: center; }
+  .viewer canvas { width: 100%; aspect-ratio: 1.36; min-height: 320px; cursor: grab; touch-action: pan-y; }
+  .viewer canvas:active { cursor: grabbing; }
+  .viewer .label { position: absolute; bottom: 14px; color: var(--steel); pointer-events: none; text-transform: none; letter-spacing: 0.02em; font-size: 0.8rem; }
+  .viewer .turn { left: 16px; }
+  .viewer .scale { right: 16px; text-align: center; }
+  .viewer .scale i { display: block; height: 6px; margin-bottom: 4px; border: 1px solid var(--steel); border-top: 0; }
+  .viewer .sorry, html:not(.js) .viewer { display: none; }
+  .no3d .viewer .label { display: none; }
+  .no3d .viewer .sorry { display: block; border: 1px dashed #3a4351; padding: 1.3rem 1.4rem; color: var(--steel); }
+  .shelf { list-style: none; border-top: 1px solid var(--line); align-self: start; min-height: 28.5rem; }
+  .shelf li { border-bottom: 1px solid var(--line); }
+  .shelf button { display: flex; align-items: center; gap: 0.8rem; width: 100%; padding: 0.72rem 0; text-align: left; font-size: 1.12rem; line-height: 1.3; color: #b9c1cb; }
+  .shelf button::before { content: ""; flex: none; width: 13px; height: 15px; background: currentColor; opacity: 0.35; clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); }
+  .shelf button:hover { color: #fff; }
+  .shelf .on button { color: #fff; }
+  .shelf .on button::before { background: var(--violet); opacity: 1; }
+  .shelf p { padding: 0 0 1rem calc(13px + 0.8rem); font-size: 1rem; line-height: 1.55; color: #b9c1cb; }
+  .shelf a { color: var(--violet); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+  .js .shelf li:not(.on) p { display: none; }
+  .js .no3d .shelf li p { display: block; }
+
+  @media (max-width: 900px) {
+    .band .wide { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; gap: 1.2rem; padding-top: 3rem; padding-bottom: 3rem; }
+    .viewer { grid-column: 1; grid-row: auto; margin: 0 -24px; }
+    .viewer canvas { aspect-ratio: auto; height: min(78vw, 460px); min-height: 0; }
+    .shelf { min-height: 0; }
   }
-  @media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
-    .reveal { opacity: 1; transform: none; transition: none; }
-    .scroll-cue::after { animation: none; }
+  @media (max-width: 760px) {
+    .hero { align-items: flex-start; }
+    .hero > .hero-wrap { padding-top: 21vh; padding-top: 21svh; }
+    .hero::after { background: linear-gradient(180deg, rgba(6, 7, 11, 0.88) 0, rgba(6, 7, 11, 0.8) 48%, rgba(6, 7, 11, 0) 72%), linear-gradient(0deg, rgba(6, 7, 11, 0.94) 0, rgba(6, 7, 11, 0.8) 8%, rgba(6, 7, 11, 0) 19%); }
+    .legend { left: 24px; }
   }
+  @media (max-width: 640px) {
+    body { font-size: 1.05rem; }
+    .hero-wrap, .page, footer { padding-left: 16px; padding-right: 16px; }
+    .band .wide { padding-left: 16px; padding-right: 16px; }
+    .viewer { margin: 0 -16px; }
+    .legend { left: 16px; right: 16px; }
+    .top nav { gap: 0.45rem 0.9rem; letter-spacing: 0.04em; }
+    .about, .page section { grid-template-columns: minmax(0, 1fr); gap: 0.4rem; }
+    .about .label, .num { padding-top: 0; }
+    dl.themes div { grid-template-columns: 1fr; gap: 0.1rem; }
+    .pore { grid-template-columns: minmax(0, 1fr); }
+    .pore .read { padding-top: 0.6rem; }
+    ul.contact a { overflow-wrap: anywhere; }
+  }
+  @media (hover: none) { .viewer .turn span { display: none; } }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 </style>
 </head>
 <body>
-  <video class="bg-video" autoplay muted loop playsinline preload="auto" poster="pecvd-bg-poster.jpg" aria-hidden="true" tabindex="-1">
-    <source src="pecvd-bg.mp4" type="video/mp4">
-  </video>
-  <div class="bg-shade" aria-hidden="true"></div>
-  <div class="frame" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+<header class="hero" data-scene>
+  <canvas aria-hidden="true"></canvas>
+  <div class="top">
+    <div class="hero-wrap mono">
+      <span>eddyholt.com</span>
+      <nav aria-label="Main"><a href="#research">Research</a><a href="#structures">Structures</a><a href="#publications">Publications</a><a href="#contact">Contact</a></nav>
+    </div>
+  </div>
+  <div class="hero-wrap">
+    <p class="mono"><b>PhD researcher</b> · University of Bath</p>
+    <h1>Eddy<br>Holt</h1>
+    <p class="lede">I grow graphene membranes by chemical vapour deposition to pull <em>CO₂</em> out of gas streams.</p>
+  </div>
+  <p class="legend mono"><span><i></i>CO₂ goes through the pores</span><span><i class="n2"></i>N₂ is turned back</span></p>
+</header>
 
-  <main>
-    <section class="hero">
-      <h1>Eddy Holt</h1>
-      <p class="tagline">PhD Researcher · Carbon Capture &amp; Membrane Technology</p>
+<main>
+  <div class="page">
+    <div class="about">
+      <p class="label">About</p>
+      <div>
+        <p>I'm a chemical engineering PhD student at the University of Bath, in the EPSRC Centre for Doctoral Training in Green Industrial Futures. Before Bath I took a First-Class MEng in Chemical Engineering at Swansea University.</p>
+      </div>
+    </div>
 
-      <p class="links-heading mono">Connect with me</p>
-      <nav class="links">
-        <a class="linkedin" href="https://www.linkedin.com/in/eddy-holt-162878206/" target="_blank" rel="noopener"><span class="num mono">01</span>LinkedIn<span class="arrow" aria-hidden="true">↗</span></a>
-        <a class="researchgate" href="https://www.researchgate.net/profile/Edward-Holt-3" target="_blank" rel="noopener"><span class="num mono">02</span>ResearchGate<span class="arrow" aria-hidden="true">↗</span></a>
-        <a class="orcid" href="https://orcid.org/0009-0009-5843-2432" target="_blank" rel="noopener"><span class="num mono">03</span>ORCID<span class="arrow" aria-hidden="true">↗</span></a>
-        <a class="email" href="mailto:EddyHolt@gmail.com"><span class="num mono">04</span>Email me<span class="arrow" aria-hidden="true">↗</span></a>
-      </nav>
+    <section id="research">
+      <p class="num">§ 1</p>
+      <div>
+        <h2>Research</h2>
+        <p>I work on graphene membranes made by chemical vapour deposition, for capturing CO₂ from flue gas. A perfect sheet of graphene lets no gas through, not even helium, so everything depends on the holes. CO₂ and N₂ differ in size by a third of an ångström (<a href="https://doi.org/10.1038/nnano.2017.72" target="_blank" rel="noopener">Wang et al., 2017</a>), and a pore has to tell them apart.</p>
 
-      <a class="scroll-cue mono" href="#research">Scroll</a>
+        <figure class="pore" id="fig1" data-scene>
+          <div class="frame">
+            <canvas role="img" aria-label="A pore in a graphene sheet. Red and black CO₂ molecules pass through it; blue N₂ molecules are turned back while nine atoms are missing, and some follow through when twelve are."></canvas>
+            <svg viewBox="-118 -108 236 216" aria-hidden="true"><path d="M-62 92L-49 99M-62 92L-62 78M-37 92L-49 99M-37 92L-25 99M-37 92L-37 78M-12 92L-25 99M-12 92L0 99M-12 92L-12 78M12 92L0 99M12 92L25 99M12 92L12 78M37 92L25 99M37 92L49 99M37 92L37 78M62 92L49 99M62 92L62 78M-74 71L-62 78M-74 71L-74 57M-49 71L-62 78M-49 71L-37 78M-49 71L-49 57M-25 71L-37 78M-25 71L-12 78M-25 71L-25 57M0 71L-12 78M0 71L12 78M0 71L0 57M25 71L12 78M25 71L37 78M25 71L25 57M49 71L37 78M49 71L62 78M49 71L49 57M74 71L62 78M74 71L74 57M-86 50L-74 57M-86 50L-86 36M-62 50L-74 57M-62 50L-49 57M-62 50L-62 36M-37 50L-49 57M-37 50L-25 57M-37 50L-37 36M-12 50L-25 57M-12 50L0 57M-12 50L-12 36M12 50L0 57M12 50L25 57M12 50L12 36M37 50L25 57M37 50L49 57M37 50L37 36M62 50L49 57M62 50L74 57M62 50L62 36M86 50L74 57M86 50L86 36M-98 28L-86 36M-98 28L-98 14M-74 28L-86 36M-74 28L-62 36M-74 28L-74 14M-49 28L-62 36M-49 28L-37 36M-49 28L-49 14M-25 28L-37 36M-25 28L-12 36M25 28L12 36M25 28L37 36M49 28L37 36M49 28L62 36M49 28L49 14M74 28L62 36M74 28L86 36M74 28L74 14M98 28L86 36M98 28L98 14M-111 7L-98 14M-111 7L-111 -7M-86 7L-98 14M-86 7L-74 14M-86 7L-86 -7M-62 7L-74 14M-62 7L-49 14M-62 7L-62 -7M-37 7L-49 14M-37 7L-37 -7M37 7L49 14M37 7L37 -7M62 7L49 14M62 7L74 14M62 7L62 -7M86 7L74 14M86 7L98 14M86 7L86 -7M111 7L98 14M111 7L111 -7M-98 -14L-111 -7M-98 -14L-86 -7M-98 -14L-98 -28M-74 -14L-86 -7M-74 -14L-62 -7M-74 -14L-74 -28M-49 -14L-62 -7M-49 -14L-37 -7M-49 -14L-49 -28M49 -14L37 -7M49 -14L62 -7M49 -14L49 -28M74 -14L62 -7M74 -14L86 -7M74 -14L74 -28M98 -14L86 -7M98 -14L111 -7M98 -14L98 -28M-86 -36L-98 -28M-86 -36L-74 -28M-86 -36L-86 -50M-62 -36L-74 -28M-62 -36L-49 -28M-62 -36L-62 -50M-37 -36L-49 -28M-37 -36L-25 -28M-37 -36L-37 -50M-12 -36L-25 -28M-12 -36L-12 -50M12 -36L25 -28M12 -36L12 -50M37 -36L25 -28M37 -36L49 -28M37 -36L37 -50M62 -36L49 -28M62 -36L74 -28M62 -36L62 -50M86 -36L74 -28M86 -36L98 -28M86 -36L86 -50M-74 -57L-86 -50M-74 -57L-62 -50M-74 -57L-74 -71M-49 -57L-62 -50M-49 -57L-37 -50M-49 -57L-49 -71M-25 -57L-37 -50M-25 -57L-12 -50M-25 -57L-25 -71M0 -57L-12 -50M0 -57L12 -50M0 -57L0 -71M25 -57L12 -50M25 -57L37 -50M25 -57L25 -71M49 -57L37 -50M49 -57L62 -50M49 -57L49 -71M74 -57L62 -50M74 -57L86 -50M74 -57L74 -71M-62 -78L-74 -71M-62 -78L-49 -71M-62 -78L-62 -92M-37 -78L-49 -71M-37 -78L-25 -71M-37 -78L-37 -92M-12 -78L-25 -71M-12 -78L0 -71M-12 -78L-12 -92M12 -78L0 -71M12 -78L25 -71M12 -78L12 -92M37 -78L25 -71M37 -78L49 -71M37 -78L37 -92M62 -78L49 -71M62 -78L74 -71M62 -78L62 -92M-49 -99L-62 -92M-49 -99L-37 -92M-25 -99L-37 -92M-25 -99L-12 -92M0 -99L-12 -92M0 -99L12 -92M25 -99L12 -92M25 -99L37 -92M49 -99L37 -92M49 -99L62 -92" fill="none" stroke="#3a3f49" stroke-width="3.4" stroke-linecap="round"/><g class="three" stroke="#54399e" fill="#54399e"><path d="M-25 28L-25 14M25 28L25 14M-37 7L-25 14M37 7L25 14M-12 -36L0 -28M12 -36L0 -28" fill="none" stroke-width="3.4" stroke-linecap="round"/><circle cx="-25" cy="14" r="5.5"/><circle cx="25" cy="14" r="5.5"/><circle cx="0" cy="-28" r="5.5"/></g></svg>
+          </div>
+          <div class="read">
+            <h3>Three atoms make the difference</h3>
+            <div class="switch" role="group" aria-label="Size of the pore"><button type="button" data-n="9" aria-pressed="true">9 atoms out</button><button type="button" data-n="12" aria-pressed="false">12 atoms out</button></div>
+            <div aria-live="polite">
+              <div class="state on" data-n="9"><b>213</b><p class="label">CO₂/N₂ selectivity</p><p>CO₂ fits through. N₂ is held back.</p></div>
+              <div class="state" data-n="12"><b>~3</b><p class="label">CO₂/N₂ selectivity</p><p>Take out the three violet atoms and the barrier is gone. N₂ follows.</p></div>
+            </div>
+          </div>
+          <figcaption><b>Fig. 1.</b> One pore in graphene with nine or twelve carbon atoms missing, drawn on the ideal lattice. Selectivity is how many times faster CO₂ passes than N₂, calculated at 298 K with the model of <a href="https://doi.org/10.1002/adfm.202003979" target="_blank" rel="noopener">He et al. (2020)</a>.</figcaption>
+        </figure>
+
+        <p>Gas takes the easiest route, so a handful of bad pores can carry most of the N₂.</p>
+        <dl class="themes">
+          <div><dt>Synthesis</dt><dd>CVD routes to graphene-based membranes.</dd></div>
+          <div><dt>Separation</dt><dd>Selective CO₂ transport through the membrane, for carbon capture.</dd></div>
+          <div><dt>Characterisation</dt><dd>Relating growth conditions to membrane structure and gas-separation performance.</dd></div>
+        </dl>
+      </div>
     </section>
+  </div>
 
-    <section class="panel right" id="research">
-      <div class="inner reveal">
-        <p class="mono"><b>01</b> — Research</p>
-        <p class="body">I'm a PhD Researcher at the University of Bath within the EPSRC Centre for Doctoral Training in Green Industrial Futures. My research focuses on one-pot chemical vapour deposition synthesis of high-performance membranes for CO₂ capture, contributing to next-generation carbon capture technologies.</p>
+  <section class="band" id="structures" data-scene>
+    <div class="wide">
+      <div class="intro">
+        <p class="num">§ 2</p>
+        <h2>Structures</h2>
+        <p>Graphene and five of its relatives, atom by atom and to scale. Pick one, then drag to turn it.</p>
+      </div>
+      <div class="viewer">
+        <canvas tabindex="0" role="img" aria-label="Graphene, 3D model"></canvas>
+        <p class="label turn">Drag to turn<span>, or use the arrow keys</span></p>
+        <p class="label scale" aria-hidden="true"><i></i><span></span></p>
+        <p class="sorry">The 3D models need WebGL 2, which this browser does not offer.</p>
+      </div>
+      <ul class="shelf">
+        <li data-model="graphene" class="on"><button type="button">Graphene</button><p>One layer of carbon, one atom thick, with 1.42 Å between neighbours. Hung freely it is never quite flat (<a href="https://doi.org/10.1038/nature05545" target="_blank" rel="noopener">Meyer et al., 2007</a>).</p></li>
+        <li data-model="moire"><button type="button">Twisted bilayer</button><p>Two sheets turned 5.1° against each other. Yellow marks where atoms sit on top of one another, dark blue where they are staggered. The pattern repeats every 27.7 Å.</p></li>
+        <li data-model="peapod"><button type="button">Peapod</button><p>C₆₀ balls inside a carbon nanotube 13.6 Å across. Part of the wall is cut away to show them.</p></li>
+        <li data-model="buckyball"><button type="button">C₆₀</button><p>Sixty atoms, twenty hexagons and twelve pentagons. The pentagons, in orange glass, are what close the sheet into a ball.</p></li>
+        <li data-model="membrane"><button type="button">Porous graphene</button><p>A pore designed on a computer by <a href="https://doi.org/10.1021/nl9021946" target="_blank" rel="noopener">Jiang, Cooper and Dai (2009)</a>: ten atoms out, the edge closed with nitrogen (blue) and hydrogen (white). They calculated that H₂ (cyan) passes and methane (orange) is held back.</p></li>
+        <li data-model="heterostructure"><button type="button">Stacked layers</button><p>Boron nitride below, graphene in the middle, a triangle of MoS₂ on top. Only weak forces hold the layers together, so their lattices do not have to match.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="page">
+    <section id="publications">
+      <p class="num">§ 3</p>
+      <div>
+        <h2>Publications</h2>
+        <!-- Replace this paragraph with a list when there is something to cite, e.g.
+             <ol><li>E. Holt, A. Author, "Title", <i>Journal</i>, year. <a href="https://doi.org/...">doi</a></li></ol> -->
+        <p class="empty">Nothing in print yet. Papers will be listed here as they appear; my <a href="https://orcid.org/0009-0009-5843-2432" target="_blank" rel="noopener">ORCID record</a> stays current in the meantime.</p>
       </div>
     </section>
 
-    <section class="panel">
-      <div class="inner reveal">
-        <p class="mono"><b>02</b> — Background</p>
-        <p class="body">I recently graduated from Swansea University with a First-Class MEng in Chemical Engineering, establishing a strong foundation in engineering design, process modelling and advanced characterisation techniques.</p>
+    <section id="contact">
+      <p class="num">§ 4</p>
+      <div>
+        <h2>Contact</h2>
+        <p>I'm glad to hear from people working on carbon capture, membranes or sustainable process engineering.</p>
+        <ul class="contact">
+          <li><a href="mailto:EddyHolt@gmail.com">EddyHolt@gmail.com</a><span>Email</span></li>
+          <li><a href="https://www.linkedin.com/in/eddy-holt-162878206/" target="_blank" rel="noopener">eddy-holt</a><span>LinkedIn</span></li>
+          <li><a href="https://orcid.org/0009-0009-5843-2432" target="_blank" rel="noopener">0009-0009-5843-2432</a><span>ORCID</span></li>
+          <li><a href="https://www.researchgate.net/profile/Edward-Holt-3" target="_blank" rel="noopener">Edward-Holt-3</a><span>ResearchGate</span></li>
+        </ul>
       </div>
     </section>
+  </div>
+</main>
 
-    <section class="panel right">
-      <div class="inner reveal">
-        <p class="mono"><b>03</b> — Connect</p>
-        <p class="body">I'm keen to connect with researchers and industry professionals working in carbon capture, membrane technology and sustainable process engineering.</p>
-      </div>
-    </section>
-  </main>
+<footer class="label">© 2026 Eddy Holt</footer>
 
-  <footer class="mono">© 2026 Eddy Holt</footer>
+<script type="module">
+/* ==========================================================================
+   Atoms and bonds as true spheres and cylinders, drawn by the graphics card.
+   Hand-written WebGL2, no libraries. 1 unit = 1 angstrom.
+   ========================================================================== */
+const A = 2.46, CC = A / Math.sqrt(3), GAP = 3.35;      // graphene: lattice constant, C-C bond, layer spacing
 
-<script>
-  // fade panels in as they scroll into view
-  var io = new IntersectionObserver(function (entries) {
-    entries.forEach(function (e) { if (e.isIntersecting) e.target.classList.add('in'); });
-  }, { threshold: 0.25 });
-  document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
-  // darken the video slightly once you leave the first screen
-  addEventListener('scroll', function () {
-    document.documentElement.style.setProperty('--shade', Math.min(1, scrollY / innerHeight).toFixed(3));
-  }, { passive: true });
+/* colour (linear RGB) and how metallic it is */
+const LOOK = {
+  graphite: [.200, .225, .270, .60], gold: [1, .42, .06, .75], amber: [.90, .30, .03, .15],
+  blue: [.03, .12, .85, 0], rose: [.85, .25, .30, 0], white: [.85, .87, .90, 0], cyan: [.08, .75, .95, 0],
+  yellow: [.95, .68, .04, 0], violet: [.33, .09, .75, .2],
+  red: [.86, .10, .045, 0], coal: [.040, .045, .055, .1], slate: [.11, .20, .50, 0],
+};
+
+const V3 = {
+  sub: (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]], dot: (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2],
+  cross: (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]],
+  norm: a => { const l = Math.hypot(a[0], a[1], a[2]) || 1; return [a[0] / l, a[1] / l, a[2] / l]; },
+  add: (a, b, k = 1) => [a[0] + b[0] * k, a[1] + b[1] * k, a[2] + b[2] * k],
+};
+const ease = (a, b, x) => { x = Math.max(0, Math.min(1, (x - a) / (b - a))); return x * x * (3 - 2 * x); };
+const dice = seed => () => (seed = (seed * 16807) % 2147483647) / 2147483647;    // repeatable random numbers
+
+/* ---------- geometry: an atom is [x, y, z, kind] ---------- */
+
+/* honeycomb lattice with the centre of a ring at the origin: [x, y, sublattice] */
+function honeycomb(a, hx, hy) {
+  const out = [], b = a * Math.sqrt(3) / 2, d = a / Math.sqrt(3), nj = Math.ceil(hy / b) + 1;
+  for (let j = -nj; j <= nj; j++)
+    for (let i = Math.floor((-hx - j * a / 2) / a) - 1; i * a + j * a / 2 <= hx + a; i++)
+      for (let s = 0; s < 2; s++) {
+        const x = i * a + j * a / 2, y = j * b + (s ? -d : d);
+        if (Math.abs(x) < hx && Math.abs(y) < hy) out.push([x, y, s]);
+      }
+  return out;
+}
+
+/* every pair closer than r, each one once */
+function pairs(p, r, visit) {
+  const lo = [1e9, 1e9, 1e9], hi = [-1e9, -1e9, -1e9];
+  for (const q of p) for (let c = 0; c < 3; c++) { if (q[c] < lo[c]) lo[c] = q[c]; if (q[c] > hi[c]) hi[c] = q[c]; }
+  const n = lo.map((v, c) => Math.floor((hi[c] - v) / r) + 1), head = new Int32Array(n[0] * n[1] * n[2]).fill(-1), next = new Int32Array(p.length);
+  for (let i = 0; i < p.length; i++) {
+    const q = p[i], X = Math.floor((q[0] - lo[0]) / r), Y = Math.floor((q[1] - lo[1]) / r), Z = Math.floor((q[2] - lo[2]) / r);
+    for (let x = Math.max(0, X - 1); x <= Math.min(n[0] - 1, X + 1); x++) for (let y = Math.max(0, Y - 1); y <= Math.min(n[1] - 1, Y + 1); y++) for (let z = Math.max(0, Z - 1); z <= Math.min(n[2] - 1, Z + 1); z++)
+      for (let j = head[(x * n[1] + y) * n[2] + z]; j >= 0; j = next[j]) {
+        const w = p[j], a = q[0] - w[0], b = q[1] - w[1], c = q[2] - w[2], d = a * a + b * b + c * c;
+        if (d < r * r) visit(j, i, Math.sqrt(d));
+      }
+    const c = (X * n[1] + Y) * n[2] + Z; next[i] = head[c]; head[c] = i;
+  }
+}
+
+/* bonds: cut(kindA, kindB) is the longest bond allowed between two kinds, 0 for none */
+function bondsOf(p, cut) {
+  const b = []; pairs(p, 2.6, (i, j, d) => { if (d <= cut(p[i][3], p[j][3])) b.push([i, j]); }); return b;
+}
+
+/* drop atoms left with fewer than two bonds at a cut edge, unless keep(kind) */
+function trim(p, cut, keep = () => false) {
+  for (;;) {
+    const b = bondsOf(p, cut), n = new Uint8Array(p.length); for (const [i, j] of b) { n[i]++; n[j]++; }
+    const q = p.filter((a, i) => n[i] > 1 || keep(a[3])); if (q.length === p.length) return [p, b]; p = q;
+  }
+}
+
+/* how much light an atom's neighbours take away: a constant and a direction */
+function shade(p, kinds, reach = 6.5) {
+  const o = p.map(() => [0, 0, 0, 0]), r2 = p.map(q => kinds[q[3]][1] ** 2 * 1.9);
+  pairs(p, reach, (i, j, d) => {
+    const k = (1 - d / reach) / (d * d), wi = k * r2[j], wj = k * r2[i], a = o[i], b = o[j];
+    a[0] += wi * .25; b[0] += wj * .25;
+    for (let c = 0; c < 3; c++) { const u = (p[j][c] - p[i][c]) / d; a[c + 1] += wi * .5 * u; b[c + 1] -= wj * .5 * u; }
+  });
+  return o;
+}
+
+/* numbers for the graphics card; kinds: {kind: [look, atom radius]} */
+function pack(p, bonds, kinds, stick, occ) {
+  const a = new Float32Array(p.length * 12), s = new Float32Array(bonds.length * 24), even = [.12, 0, 0, 0];
+  p.forEach((q, i) => { const k = kinds[q[3]], o = i * 12; a[o] = q[0]; a[o + 1] = q[1]; a[o + 2] = q[2]; a[o + 3] = k[1]; a.set(LOOK[k[0]], o + 4); a.set(occ ? occ[i] : even, o + 8); });
+  bonds.forEach(([i, j], k) => {
+    const x = p[i], y = p[j], o = k * 24; s[o] = x[0]; s[o + 1] = x[1]; s[o + 2] = x[2]; s[o + 3] = stick; s[o + 4] = y[0]; s[o + 5] = y[1]; s[o + 6] = y[2];
+    s.set(LOOK[kinds[x[3]][0]], o + 8); s.set(LOOK[kinds[y[3]][0]], o + 12); s.set(occ ? occ[i] : even, o + 16); s.set(occ ? occ[j] : even, o + 20);
+  });
+  return [a, s];
+}
+
+/* ---------- shaders ---------- */
+const HEAD = `#version 300 es
+precision highp float; precision highp int;
+uniform mat4 V, P; uniform float px;            // px: size of a pixel one unit from the eye
+`;
+const LIFT = `
+uniform vec4 rip;                               // ripple height, time, growth 0..1, distance the growth has to cover
+vec3 lift(vec3 p){
+  if(rip.x > 0.) p.z += rip.x*(sin(dot(p.xy,vec2(.1013,.0355)) + rip.y*.45 + .5) + .31*sin(dot(p.xy,vec2(.0524,-.1309)) - rip.y*.37));
+  return p;
+}
+float grow(vec3 p){ return rip.z >= 1. ? 1. : smoothstep(0., 1., (rip.z*1.35 - length(p)/rip.w)/.35); }
+uniform vec4 mol[24]; uniform int nmol;         // gas molecules, for the soft shadow they drop on the sheet
+float under(vec3 p){
+  float s = 0.;
+  for(int i = 0; i < nmol; i++){ vec3 d = mol[i].xyz - p; float q = dot(d,d); s += mol[i].w*abs(d.z)/(q*sqrt(q) + 2.); }
+  return s;
+}
+`;
+const ATOM_VS = HEAD + LIFT + `
+layout(location=0) in vec2 q; layout(location=1) in vec4 a; layout(location=2) in vec4 c; layout(location=3) in vec4 o;
+flat out vec3 C; flat out float R; flat out vec4 K; flat out vec4 O; out vec3 E;
+void main(){
+  vec3 w = lift(a.xyz), p = (V*vec4(w,1.)).xyz; R = max(a.w*grow(a.xyz), 1e-4); C = p; K = c;
+  O = vec4(o.x + under(w), mat3(V)*o.yzw);
+  float d = length(p), k = R/d, s2 = 1. - k*k; vec3 f = p/d, x = normalize(cross(f, vec3(0.,1.,0.))), y = cross(x, f);
+  E = p*s2 + (x*q.x + y*q.y)*(R*sqrt(s2) + px*d*1.5);   // just covers the outline of the sphere
+  gl_Position = P*vec4(E,1.);
+}`;
+const STICK_VS = HEAD + LIFT + `
+layout(location=0) in vec2 q; layout(location=1) in vec4 a; layout(location=2) in vec4 b;
+layout(location=3) in vec4 ca; layout(location=4) in vec4 cb; layout(location=5) in vec4 oa; layout(location=6) in vec4 ob;
+flat out vec3 S, N; flat out vec4 KA, KB; flat out float R, thin; out vec4 O; out vec3 E; out vec2 T;
+void main(){
+  vec3 wa = lift(a.xyz), wb = lift(b.xyz), p0 = (V*vec4(wa,1.)).xyz, p1 = (V*vec4(wb,1.)).xyz, m = (p0 + p1)*.5;
+  vec3 u = normalize(p1 - p0), e = normalize(-m); S = normalize(cross(u, e)); N = cross(S, u);
+  float one = px*length(m), r = a.w*min(grow(a.xyz), grow(b.xyz)), wide = max(r, one*.75); thin = r/wide; R = wide; KA = ca; KB = cb;
+  float t = q.y*.5 + .5; O = mix(vec4(oa.x + under(wa), mat3(V)*oa.yzw), vec4(ob.x + under(wb), mat3(V)*ob.yzw), t);
+  T = vec2(q.x*(1. + 1.5*one/wide), t); E = mix(p0, p1, t) + S*T.x*wide; gl_Position = P*vec4(E,1.);
+}`;
+/* a photographer's studio: four soft boxes that stay with the camera, placed as in the Blender scene */
+const STUDIO = `
+uniform vec3 lk, lb, lw, lf, sky, ground; uniform vec4 fog; uniform vec2 fogd; uniform float expo;
+out vec4 frag;
+float box(vec3 r, vec3 d, float s, float soft){
+  float z = dot(r,d); if(z < .05) return 0.;
+  vec3 x = normalize(cross(vec3(0.,1.,0.),d)), y = cross(d,x); vec2 p = abs(vec2(dot(r,x),dot(r,y)))/z;
+  vec2 e = 1. - smoothstep(vec2(s-soft), vec2(s+soft), p); return e.x*e.y;
+}
+float wrap(float x){ return max(0., (x + .25)/1.25); }
+vec3 film(vec3 c){ c *= expo; c = c*(2.51*c + .03)/(c*(2.43*c + .59) + .14); return pow(clamp(c,0.,1.), vec3(1./2.2)); }
+const vec3 DK = normalize(vec3(-1.6,2.2,1.6)), DB = normalize(vec3(2.2,1.,-1.6)), DW = normalize(vec3(-2.4,.5,-1.4)), DF = normalize(vec3(1.4,-1.2,2.));
+vec3 diffuse(vec3 n){ return (lk*wrap(dot(n,DK)) + lb*wrap(dot(n,DB)) + lw*wrap(dot(n,DW)) + lf*wrap(dot(n,DF)))*.62 + mix(ground, sky, n.y*.5 + .5); }
+vec3 mirror(vec3 r){
+  return lk*(box(r,DK,.27,.10)*5. + 1.1*pow(max(dot(r,DK),0.),14.)) + lb*(box(r,DB,.34,.14)*4. + 1.2*pow(max(dot(r,DB),0.),10.))
+       + lw*(box(r,DW,.32,.14)*4. + 1.2*pow(max(dot(r,DW),0.),10.)) + lf*box(r,DF,.4,.2)*2. + mix(ground, sky, r.y*.5 + .5)*1.6;
+}
+void put(vec3 hit, vec3 n, vec4 k, vec4 o, float cover){
+  vec4 q = P*vec4(hit,1.); gl_FragDepth = q.z/q.w*.5 + .5;
+  vec3 v = normalize(-hit); float ao = clamp(exp(-1.35*(o.x + dot(o.yzw,n))), .06, 1.);
+  vec3 f0 = mix(vec3(.045), k.rgb, k.a), fr = f0 + (1. - f0)*pow(1. - max(dot(n,v),0.), 5.)*.7;
+  vec3 c = film(k.rgb*(1. - .8*k.a)*diffuse(n)*ao + fr*mirror(reflect(-v,n))*mix(ao, 1., .25));
+  frag = vec4(mix(c, fog.rgb, fog.a*smoothstep(fogd.x, fogd.y, length(hit))), cover);
+}
+`;
+const ATOM_FS = HEAD + STUDIO + `
+flat in vec3 C; flat in float R; flat in vec4 K; flat in vec4 O; in vec3 E;
+void main(){
+  vec3 d = normalize(E); float b = dot(d,C); vec3 m = C - d*b; float e = length(m), w = max(fwidth(e), 1e-6), cover = clamp((R - e)/w + .5, 0., 1.)*min(1., 2.*R/w);
+  if(cover <= .02) discard;
+  vec3 hit = d*(b - sqrt(max(R*R - e*e, 0.))); put(hit, normalize(hit - C), K, O, cover);
+}`;
+const STICK_FS = HEAD + STUDIO + `
+flat in vec3 S, N; flat in vec4 KA, KB; flat in float R, thin; in vec4 O; in vec3 E; in vec2 T;
+void main(){
+  float e = abs(T.x), cover = clamp((1. - e)/max(fwidth(T.x), 1e-6) + .5, 0., 1.)*thin; if(cover <= .02) discard;
+  float z = sqrt(max(1. - e*e, 0.)); put(E + N*R*z, normalize(S*T.x + N*z), T.y < .5 ? KA : KB, O, cover);
+}`;
+/* coloured glass: a flat pane, brighter where it glows and where it mirrors a lamp */
+const PANE_VS = HEAD + LIFT + `
+layout(location=0) in vec3 a; layout(location=1) in vec3 n; layout(location=2) in vec4 c; layout(location=3) in float g;
+out vec3 E, M; flat out vec4 K; flat out float G;
+void main(){ E = (V*vec4(lift(a),1.)).xyz; M = mat3(V)*n; K = vec4(c.rgb, c.a*grow(a)); G = g; gl_Position = P*vec4(E,1.); }`;
+const PANE_FS = HEAD + STUDIO + `
+in vec3 E, M; flat in vec4 K; flat in float G;
+void main(){
+  vec3 v = normalize(-E), n = normalize(M); if(dot(n,v) < 0.) n = -n;
+  float f = pow(1. - dot(n,v), 4.); vec3 m = mirror(reflect(-v,n));
+  vec3 c = film(K.rgb*(diffuse(n)*.8 + G) + m*(.035 + .4*f));
+  frag = vec4(c, clamp(K.a*(1. + G*.35) + .35*f*K.a + .10*dot(m, vec3(.33))*K.a, 0., 1.));
+}`;
+const FULL_VS = `#version 300 es
+out vec2 uv; void main(){ uv = vec2(gl_VertexID & 1, gl_VertexID >> 1)*2.; gl_Position = vec4(uv*2. - 1., 0., 1.); }`;
+const BACK_FS = `#version 300 es
+precision highp float; in vec2 uv; out vec4 frag; uniform vec3 ca, cb; uniform vec4 glow;
+float n(vec2 p){ return fract(sin(dot(p, vec2(12.9898,78.233)))*43758.5453); }
+void main(){ vec2 d = (uv - glow.xy)*glow.zw; frag = vec4(mix(cb, ca, smoothstep(0., 1., length(d))) + (n(gl_FragCoord.xy) - .5)/160., 1.); }`;
+/* depth of field in three passes: a half-size copy that knows how blurred each spot is, the blur, and the mix */
+const LENS = `#version 300 es
+precision highp float; in vec2 uv; out vec4 frag; uniform sampler2D tc, tz; uniform vec2 one, nf; uniform vec4 lens;
+float coc(vec2 p){ float z = texture(tz,p).r*2. - 1., d = 2.*nf.x*nf.y/(nf.y + nf.x - z*(nf.y - nf.x)); return clamp((1./lens.x - 1./d)*lens.y, -1., 1.); }   // -1 near, 0 sharp, 1 far
+`;
+const HALF_FS = LENS + `void main(){ frag = vec4(texture(tc,uv).rgb, coc(uv)*.5 + .5); }`;
+const BLUR_FS = LENS + `void main(){
+  vec4 c = texture(tc,uv), s; float b0 = abs(c.a*2. - 1.)*lens.z, r = .8, n = 1., near = 0., b, w; vec3 sum = c.rgb*c.rgb;
+  for(float a = 0.; r < lens.z; a += 2.39996323){
+    s = texture(tc, uv + vec2(cos(a),sin(a))*one*r); b = abs(s.a*2. - 1.)*lens.z; if(s.a > c.a) b = min(b, b0*2.);
+    w = smoothstep(r - .5, r + .5, b); sum += mix(sum/n, s.rgb*s.rgb, w); n += 1.; if(s.a < c.a - .02) near += w; r += lens.w/r;
+  }
+  frag = vec4(sqrt(sum/n), near/n);
+}`;
+const MIX_FS = LENS + `uniform sampler2D tb;
+void main(){
+  vec4 b = texture(tb,uv); float k = max(smoothstep(.5, 2.4, abs(coc(uv))*lens.z), min(1., b.a*1.6));
+  frag = vec4(mix(texture(tc,uv).rgb, b.rgb, k) + (fract(sin(dot(gl_FragCoord.xy, vec2(12.9898,78.233)))*43758.5453) - .5)/160., 1.);
+}`;
+/* ---------- one canvas ---------- */
+class Stage {
+  /* opt: back [edge, centre], glow [x, y, sx, sy], light {...}, fog, fogd, lens {open, max, step}, pixels */
+  constructor(canvas, opt) {
+    const gl = this.gl = canvas.getContext('webgl2', { antialias: !opt.lens, alpha: false });
+    if (!gl) throw new Error('no WebGL2');
+    this.canvas = canvas; this.opt = opt; this.batches = []; this.panes = []; this.mol = []; this.scale = 1; this.prog = {};
+    this.quad = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, this.quad);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+    this.empty = gl.createVertexArray();
+    const list = { atom: [ATOM_VS, ATOM_FS], stick: [STICK_VS, STICK_FS], back: [FULL_VS, BACK_FS], pane: [PANE_VS, PANE_FS] };
+    if (opt.lens) Object.assign(list, { half: [FULL_VS, HALF_FS], blur: [FULL_VS, BLUR_FS], mix: [FULL_VS, MIX_FS] });
+    for (const k in list) this.prog[k] = this.compile(k, ...list[k]);
+    this.glass = this.part(new Float32Array(0), [3, 3, 4, 1], false);
+    gl.enable(gl.DEPTH_TEST); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+  }
+  compile(name, vs, fs) {
+    const gl = this.gl, p = gl.createProgram(), sh = [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]].map(([t, s]) => { const h = gl.createShader(t); gl.shaderSource(h, s); gl.compileShader(h); gl.attachShader(p, h); return h; });
+    gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(name + ': ' + gl.getProgramInfoLog(p) + sh.map(h => gl.getShaderInfoLog(h)).join(' '));
+    const u = {}; for (let i = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); i--;) { const k = gl.getActiveUniform(p, i).name.replace('[0]', ''); u[k] = gl.getUniformLocation(p, k); }
+    return { p, u };
+  }
+  part(data, sizes, quads = true) {
+    const gl = this.gl, vao = gl.createVertexArray(), buf = gl.createBuffer(), wide = sizes.reduce((a, b) => a + b); let off = 0;
+    gl.bindVertexArray(vao); if (quads) { gl.bindBuffer(gl.ARRAY_BUFFER, this.quad); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0); }
+    gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.bufferData(gl.ARRAY_BUFFER, data, gl.DYNAMIC_DRAW);
+    sizes.forEach((s, i) => { const k = i + (quads ? 1 : 0); gl.enableVertexAttribArray(k); gl.vertexAttribPointer(k, s, gl.FLOAT, false, wide * 4, off); if (quads) gl.vertexAttribDivisor(k, 1); off += s * 4; });
+    gl.bindVertexArray(null); return { vao, buf, wide, n: data.length / wide };
+  }
+  fill(part, data) { const gl = this.gl; gl.bindBuffer(gl.ARRAY_BUFFER, part.buf); gl.bufferData(gl.ARRAY_BUFFER, data, gl.DYNAMIC_DRAW); part.n = data.length / part.wide; }
+  add(atoms, sticks, extra) {
+    const b = { a: this.part(atoms, [4, 4, 4]), s: this.part(sticks || new Float32Array(0), [4, 4, 4, 4, 4, 4]), ripple: 0, grow: 1, reach: 1, ...extra }; this.batches.push(b); return b;
+  }
+  size() {
+    const { canvas: c, gl } = this, w = c.clientWidth, h = c.clientHeight, k = Math.min(devicePixelRatio || 1, 2, Math.sqrt((this.opt.pixels || 2e6) / Math.max(1, w * h))) * this.scale;
+    const W = Math.max(1, Math.round(w * k)), H = Math.max(1, Math.round(h * k));
+    if (c.width !== W || c.height !== H || !this.sized) { c.width = W; c.height = H; this.sized = true; if (this.opt.lens) this.targets(W, H); }
+    this.asp = w / Math.max(1, h); return gl;
+  }
+  targets(W, H) {
+    const gl = this.gl, T = this.t, w = W + 1 >> 1, h = H + 1 >> 1, n = Math.min(4, gl.getParameter(gl.MAX_SAMPLES));
+    if (T) { T.f.forEach(f => gl.deleteFramebuffer(f)); T.rb.forEach(r => gl.deleteRenderbuffer(r)); T.x.forEach(x => gl.deleteTexture(x)); }
+    const t = this.t = { f: [0, 1, 2, 3].map(() => gl.createFramebuffer()), rb: [], x: [], w, h };       // drawn, copied, half size, blurred
+    gl.bindFramebuffer(gl.FRAMEBUFFER, t.f[0]);
+    for (const [f, at] of [[gl.RGBA8, gl.COLOR_ATTACHMENT0], [gl.DEPTH_COMPONENT24, gl.DEPTH_ATTACHMENT]]) {
+      const r = gl.createRenderbuffer(); gl.bindRenderbuffer(gl.RENDERBUFFER, r); gl.renderbufferStorageMultisample(gl.RENDERBUFFER, n, f, W, H); gl.framebufferRenderbuffer(gl.FRAMEBUFFER, at, gl.RENDERBUFFER, r); t.rb.push(r);
+    }
+    for (const [k, f, at, a, b, filter] of [[1, gl.RGBA8, gl.COLOR_ATTACHMENT0, W, H, gl.LINEAR], [1, gl.DEPTH_COMPONENT24, gl.DEPTH_ATTACHMENT, W, H, gl.NEAREST], [2, gl.RGBA8, gl.COLOR_ATTACHMENT0, w, h, gl.LINEAR], [3, gl.RGBA8, gl.COLOR_ATTACHMENT0, w, h, gl.LINEAR]]) {
+      const x = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, x); gl.texStorage2D(gl.TEXTURE_2D, 1, f, a, b); t.x.push(x);
+      for (const [p, v] of [[gl.TEXTURE_MIN_FILTER, filter], [gl.TEXTURE_MAG_FILTER, filter], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, p, v);
+      gl.bindFramebuffer(gl.FRAMEBUFFER, t.f[k]); gl.framebufferTexture2D(gl.FRAMEBUFFER, at, gl.TEXTURE_2D, x, 0);
+    }
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+  }
+  /* cam: eye, at, up, fov (vertical, degrees), near, far, focus, sx, sy (moves the picture sideways and up) */
+  draw(cam, time = 0) {
+    const gl = this.size(), W = this.canvas.width, H = this.canvas.height, o = this.opt, t = Math.tan(cam.fov * Math.PI / 360), n = cam.near, f = cam.far;
+    const e = cam.eye, z = V3.norm(V3.sub(e, cam.at)), x = V3.norm(V3.cross(cam.up || [0, 0, 1], z)), y = V3.cross(z, x);
+    const V = [x[0], y[0], z[0], 0, x[1], y[1], z[1], 0, x[2], y[2], z[2], 0, -V3.dot(x, e), -V3.dot(y, e), -V3.dot(z, e), 1];
+    const P = [1 / (t * this.asp), 0, 0, 0, 0, 1 / t, 0, 0, -(cam.sx || 0), -(cam.sy || 0), (f + n) / (n - f), -1, 0, 0, 2 * f * n / (n - f), 0];
+    this.view = { V, P, z, e };
+    gl.bindFramebuffer(gl.FRAMEBUFFER, o.lens ? this.t.f[0] : null); gl.viewport(0, 0, W, H); gl.depthMask(true); gl.clear(gl.DEPTH_BUFFER_BIT);
+    const b = this.prog.back; gl.useProgram(b.p); gl.disable(gl.SAMPLE_ALPHA_TO_COVERAGE); gl.disable(gl.BLEND); gl.disable(gl.DEPTH_TEST);
+    gl.uniform3fv(b.u.ca, o.back[0]); gl.uniform3fv(b.u.cb, o.back[1]); gl.uniform4fv(b.u.glow, o.glow || [.5, .5, 1.3, 1.3]);
+    gl.bindVertexArray(this.empty); gl.drawArrays(gl.TRIANGLES, 0, 3); gl.enable(gl.DEPTH_TEST); gl.enable(gl.SAMPLE_ALPHA_TO_COVERAGE);
+    const m = Math.min(24, this.mol.length / 4), use = k => {
+      const { p, u } = this.prog[k], L = o.light; gl.useProgram(p); gl.uniformMatrix4fv(u.V, false, V); gl.uniformMatrix4fv(u.P, false, P); gl.uniform1f(u.px, 2 * t / H);
+      for (const [a, v] of [[u.lk, L.key], [u.lb, L.blue], [u.lw, L.warm], [u.lf, L.fill], [u.sky, L.sky], [u.ground, L.ground]]) gl.uniform3fv(a, v);
+      gl.uniform1f(u.expo, L.expo || 1); if (u.fog) gl.uniform4fv(u.fog, o.fog || [0, 0, 0, 0]); if (u.fogd) gl.uniform2fv(u.fogd, o.fogd || [1, 2]);
+      if (m && u.mol) gl.uniform4fv(u.mol, this.mol, 0, m * 4); return u;
+    };
+    for (const [k, part] of [['stick', 's'], ['atom', 'a']]) {
+      const u = use(k);
+      for (const q of this.batches) if (q[part].n && !q.hide) {
+        gl.uniform4f(u.rip, q.ripple, time, q.grow, q.reach); gl.uniform1i(u.nmol, q.live ? 0 : m);
+        gl.bindVertexArray(q[part].vao); gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, q[part].n);
+      }
+    }
+    if (this.panes.length) {
+      const far = q => V3.dot(z, V3.sub(q.c, e)), list = this.panes.slice().sort((a, c) => far(a) - far(c)), d = [];
+      for (const q of list) for (let i = 1; i < q.pts.length - 1; i++) for (const v of [q.pts[0], q.pts[i], q.pts[i + 1]]) d.push(...v, ...q.n, ...q.rgba, q.glow || 0);
+      this.fill(this.glass, new Float32Array(d)); const u = use('pane'); gl.uniform4f(u.rip, 0, time, this.batches[0] ? this.batches[0].grow : 1, this.batches[0] ? this.batches[0].reach : 1);
+      gl.disable(gl.SAMPLE_ALPHA_TO_COVERAGE); gl.enable(gl.BLEND); gl.depthMask(false); gl.bindVertexArray(this.glass.vao); gl.drawArrays(gl.TRIANGLES, 0, this.glass.n); gl.depthMask(true); gl.disable(gl.BLEND);
+    }
+    if (o.lens) {
+      const T = this.t, { w, h } = T, L = o.lens, big = L.max * H / 900; gl.disable(gl.DEPTH_TEST); gl.disable(gl.SAMPLE_ALPHA_TO_COVERAGE); gl.bindVertexArray(this.empty);
+      gl.bindFramebuffer(gl.READ_FRAMEBUFFER, T.f[0]); gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER, T.f[1]);
+      gl.blitFramebuffer(0, 0, W, H, 0, 0, W, H, gl.COLOR_BUFFER_BIT, gl.NEAREST); gl.blitFramebuffer(0, 0, W, H, 0, 0, W, H, gl.DEPTH_BUFFER_BIT, gl.NEAREST);
+      for (const [k, to, a, b, src, r] of [['half', T.f[2], w, h, [0, 1], big / 2], ['blur', T.f[3], w, h, [2, 1], big / 2], ['mix', null, W, H, [0, 1, 3], big]]) {
+        const { p, u } = this.prog[k]; gl.useProgram(p); gl.bindFramebuffer(gl.FRAMEBUFFER, to); gl.viewport(0, 0, a, b);
+        src.forEach((x, i) => { gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, T.x[x]); }); gl.uniform1i(u.tc, 0); gl.uniform1i(u.tz, 1); gl.uniform1i(u.tb, 2);
+        gl.uniform2f(u.one, 1 / a, 1 / b); gl.uniform2f(u.nf, n, f); gl.uniform4f(u.lens, cam.focus, L.open, r, L.step); gl.drawArrays(gl.TRIANGLES, 0, 3);
+      }
+      for (let i = 3; i--;) { gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, null); } gl.enable(gl.DEPTH_TEST);
+    }
+    gl.bindVertexArray(null);
+  }
+  /* where a point of the scene lands on the page: x and y in CSS pixels, and its distance */
+  where(p) {
+    const { V, P } = this.view, v = [0, 1, 2].map(r => V[r] * p[0] + V[4 + r] * p[1] + V[8 + r] * p[2] + V[12 + r]), c = this.canvas;
+    return [((P[0] * v[0] + P[8] * v[2]) / -v[2] * .5 + .5) * c.clientWidth, (.5 - (P[5] * v[1] + P[9] * v[2]) / -v[2] * .5) * c.clientHeight, -v[2]];
+  }
+}
+
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;     // the reader has asked for less movement
+
+/* Runs a scene only while it is on screen: 30 pictures a second, 60 while scene.fast. Lowers the resolution if the computer cannot
+   keep up. build() returns {stage, frame(time, step)}. Without WebGL2 the box gets the class no3d and its plain version shows. */
+function show(canvas, build, plain) {
+  let scene = null, dead = false, seen = false, id = 0, last = 0, clock = 0, slow = 0, n = 0;
+  const box = canvas.closest('[data-scene]'), self = { get scene() { return scene; }, paint() { if (scene && !id) scene.frame(clock, 0); } };
+  const start = () => { try { scene = build(self); } catch (e) { dead = true; box.classList.add('no3d'); console.info('3D is off: ' + e.message); if (plain) plain(); } };
+  const tick = now => {
+    id = requestAnimationFrame(tick); const gap = scene.fast ? 1000 / 60 : 1000 / 30, dt = now - last; if (dt < gap - 5) return; last = now;
+    if (dt < 400) { slow += Math.min(3, dt * 30 / 1000); if (++n === 40) { if (slow / n > 1.5 && scene.stage.scale > .5) scene.stage.scale *= .82; slow = n = 0; } }
+    const step = Math.min(dt, 250) / 1000; clock += step; scene.frame(clock, step);
+  };
+  const go = () => {
+    const on = seen && !document.hidden; if (dead) return;
+    if (on && !scene) start(); if (!scene) return;
+    if (calm) { if (on) scene.frame(clock, 0); return; }
+    if (on && !id) { last = performance.now(); slow = n = 0; id = requestAnimationFrame(tick); } else if (!on && id) { cancelAnimationFrame(id); id = 0; }
+  };
+  new IntersectionObserver(e => { seen = e[e.length - 1].isIntersecting; go(); }, { rootMargin: '120px' }).observe(canvas);
+  document.addEventListener('visibilitychange', go);
+  addEventListener('resize', () => { if (calm && scene) scene.frame(clock, 0); });
+  canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); cancelAnimationFrame(id); id = 0; scene = null; });
+  canvas.addEventListener('webglcontextrestored', go);
+  return self;
+}
+/* turn a model by dragging or with the arrow keys; up-and-down swipes still scroll the page, and clicks still reach buttons inside */
+function turntable(box, v, paint) {
+  const first = !box.view; box.view = v; if (!first) return;
+  let at = null, when = 0; const tilt = d => { const w = box.view, lim = w.lim || [-1.45, 1.45]; w.pitch = Math.max(lim[0], Math.min(lim[1], w.pitch + d)); };
+  const up = e => { if (box.view.held && e.timeStamp - when > 90) box.view.spin = 0; at = null; box.view.held = false; };
+  box.addEventListener('pointerdown', e => { if (!e.button) at = [e.clientX, e.clientY]; });
+  box.addEventListener('pointermove', e => {
+    if (!at) return; if (!e.buttons) return up(e);
+    const w = box.view, dx = e.clientX - at[0], dy = e.clientY - at[1];
+    if (!w.held) { if (Math.hypot(dx, dy) < 4) return; w.held = true; box.setPointerCapture(e.pointerId); }
+    at = [e.clientX, e.clientY]; when = e.timeStamp; w.yaw -= dx * .008; w.spin = -dx * .008 * 60; tilt(dy * .008); w.idle = 0; paint();
+  });
+  box.addEventListener('pointerup', up); box.addEventListener('pointercancel', up);
+  box.addEventListener('keydown', e => { const k = { ArrowLeft: [.12, 0], ArrowRight: [-.12, 0], ArrowUp: [0, .1], ArrowDown: [0, -.1] }[e.key]; if (!k) return; e.preventDefault(); const w = box.view; w.yaw += k[0]; tilt(k[1]); w.idle = 0; w.spin = 0; paint(); });
+}
+/* camera on a sphere round the model */
+const orbit = (v, at = [0, 0, 0]) => ({ at, eye: V3.add(at, [Math.cos(v.pitch) * Math.sin(v.yaw), -Math.cos(v.pitch) * Math.cos(v.yaw), Math.sin(v.pitch)], v.dist) });
+
+/* ---------- hero: a sheet with nine-atom pores. CO2 goes through them, N2 is turned back ---------- */
+function gasAtoms(out, x, y, z, d, co2, size, k = 1) {      // one molecule, along the direction d
+  const put = (o, r, look) => out.push(x + d[0] * o * k, y + d[1] * o * k, z + d[2] * o * k, r * size * k, ...LOOK[look], .04, 0, 0, 0);
+  if (co2) { put(0, .92, 'coal'); put(1.16, .86, 'red'); put(-1.16, .86, 'red'); } else { put(.55, .88, 'slate'); put(-.55, .88, 'slate'); }
+}
+/* the nine atoms: one ring and every second neighbour of it */
+const inPore = (dx, dy, way, all) => { const r = Math.hypot(dx, dy); return r < CC * 1.05 || (r < CC * 2.05 && (all || Math.sin(3 * Math.atan2(dy, dx)) * way > .5)); };
+
+function heroScene(canvas, self) {
+  const wide = () => canvas.clientWidth > 760, big = wide(), rnd = dice(7), HX = big ? 118 : 84, HY = 92, net = 30, b = A * Math.sqrt(3) / 2, pores = [];
+  for (let j = -4; j <= 4; j++) for (let i = -5; i <= 5; i++) {
+    const main = !i && !j, x = (i + (j & 1) / 2) * net + (main ? 0 : (rnd() - .5) * 8), y = j * net * .87 + (main ? 0 : (rnd() - .5) * 8), J = Math.round(y / b), I = Math.round(x / A - J / 2);
+    if (Math.abs(x) < HX - 5 && Math.abs(y) < HY - 5) pores.push([(I + J / 2) * A, J * b, rnd() < .5 ? 1 : -1]);
+  }
+  const near = new Map(); for (const q of pores) for (let i = -1; i < 2; i++) for (let j = -1; j < 2; j++) near.set((Math.floor(q[0] / 12) + i) + ',' + (Math.floor(q[1] / 12) + j), q);
+  const open = (x, y) => { const q = near.get(Math.floor(x / 12) + ',' + Math.floor(y / 12)); return q && inPore(x - q[0], y - q[1], q[2]); };
+  const p = honeycomb(A, HX, HY).filter(([x, y]) => !open(x, y)).map(([x, y]) => [x, y, 0, 'C']);
+
+  const stage = new Stage(canvas, {
+    pixels: big ? 1.6e6 : 1.1e6, lens: big ? { open: 62, max: 12, step: .7 } : null,
+    back: [[.022, .028, .042], [.050, .066, .112]], glow: big ? [.70, .62, 1.25, 1.5] : [.5, .35, 1.3, 1.5],
+    light: { key: [1.5, 1.42, 1.32], blue: [.62, 1.30, 2.1], warm: [2.0, .96, .55], fill: [.16, .20, .25], sky: [.052, .064, .100], ground: [.022, .026, .042], expo: 1.02 },
+    fog: [.030, .040, .062, 1],
+  });
+  const sheet = stage.add(...pack(p, bondsOf(p, () => 1.6), { C: ['graphite', .40] }, .15), { ripple: 2.9, reach: 120 }), gas = stage.add(new Float32Array(0), null, { live: true });
+  const lift = (x, y, t) => 2.9 * (Math.sin(.1013 * x + .0355 * y + t * .45 + .5) + .31 * Math.sin(.0524 * x - .1309 * y - t * .37));
+
+  /* the camera leans towards the pointer a little */
+  const aim = [0, 0], lean = [0, 0]; if (big && !calm) addEventListener('pointermove', e => { aim[0] = e.clientX / innerWidth - .5; aim[1] = e.clientY / innerHeight - .5; }, { passive: true });
+  const camera = t => {
+    const W = wide(), az = (-31 + 2.2 * Math.sin(t * .06) + lean[0] * 5) * Math.PI / 180, el = ((W ? 16.5 : 27) + lean[1] * 3) * Math.PI / 180, dist = W ? 64 : 92, at = [0, 0, lift(0, 0, t) * .5];
+    const back = [Math.cos(el) * Math.cos(az), Math.cos(el) * Math.sin(az), Math.sin(el)], r = V3.norm(V3.cross([0, 0, 1], back)), u = V3.cross(back, r), ro = (W ? 15 : 9) * Math.PI / 180;
+    return { eye: V3.add(at, back, dist), at, up: V3.add([u[0] * Math.cos(ro), u[1] * Math.cos(ro), u[2] * Math.cos(ro)], r, Math.sin(ro)), fov: W ? 36 : 44, near: 8, far: 400, focus: dist, sx: W ? .30 : .05, sy: W ? .02 : -.42 };
+  };
+  /* gas keeps to pores that can be seen and do not lie under the words; worked out again when the window changes shape */
+  let free = pores, shape = 0;
+  const choose = () => {
+    const W = wide(); shape = stage.asp; stage.opt.fogd = W ? [66, 138] : [84, 170];
+    const ok = pores.filter(q => { const s = stage.where([q[0], q[1], 0]), x = s[0] / canvas.clientWidth, y = s[1] / canvas.clientHeight; return s[2] > 38 && s[2] < 118 && (W ? x > .46 && x < .97 && y < .95 : x > .02 && x < .98 && y > .55 && y < .97); }); free = ok.length ? ok : pores;
+  };
+  const N = big ? 22 : 14, path = Array.from({ length: N }, (_, k) => ({ co2: k % 2 === 0, u: k / N, a: [(rnd() - .5) * 34, (rnd() - .5) * 34], b: [(rnd() - .5) * 34, (rnd() - .5) * 34], w: [rnd() * 9, rnd() * 9] }));
+  const move = t => {
+    const out = [], mol = [];
+    path.forEach((g, k) => {
+      const run = g.u + t * .047, u = run % 1, q = free[(k + Math.floor(run) * 5) % free.length];
+      const v = g.co2 ? 1 - 2 * u : 2 * u - 1, far = ease(0, 1, Math.abs(v)), from = (g.co2 ? v > 0 : v < 0) ? g.a : g.b, x = q[0] + from[0] * far, y = q[1] + from[1] * far;
+      const h = g.co2 ? 40 * v : Math.sqrt(3.4 * 3.4 + (40 * v) ** 2), z = h + lift(q[0], q[1], t), size = ease(0, .07, u) * ease(1, .93, u), upright = g.co2 ? ease(12, 3, Math.abs(h)) : 0;
+      const d = V3.norm([Math.sin(t * .5 + g.w[0]) * (1 - upright), Math.cos(t * .43 + g.w[1]) * (1 - upright), Math.sin(t * .37 + g.w[0] * 2) * (1 - upright) + upright]);
+      gasAtoms(out, x, y, z, d, g.co2, size); if (Math.abs(h) < 14) mol.push(x, y, z, 1.1 * size);
+    });
+    stage.fill(gas.a, new Float32Array(out)); stage.mol = new Float32Array(mol.slice(0, 96));
+  };
+  return {
+    stage, frame(t, dt) {
+      if (calm) t = 6.5; sheet.grow = calm ? 1 : Math.min(1, t / 2.6); gas.hide = !calm && t < 1.2;
+      for (let c = 0; c < 2; c++) lean[c] += (aim[c] - lean[c]) * Math.min(1, dt * 2.5);
+      if (Math.abs(stage.asp - shape) > .08 || !shape) { stage.size(); stage.draw(camera(t), t); choose(); }
+      move(t); stage.draw(camera(t), t);
+    }
+  };
+}
+
+/* ---------- Fig. 1: one pore, with nine or twelve atoms missing ---------- */
+const DAY = { key: [1.9, 1.84, 1.74], blue: [.42, .56, .86], warm: [.95, .66, .46], fill: [.20, .20, .22], sky: [.26, .27, .30], ground: [.09, .085, .08], expo: .78 };
+
+LOOK.soot = [.085, .092, .108, .45]; LOOK.purple = [.30, .055, .72, .1];      // darker atoms, for a light page
+
+function poreScene(canvas) {
+  const paper = [246 / 255, 243 / 255, 236 / 255], stage = new Stage(canvas, { pixels: 1.2e6, back: [paper, paper], light: DAY });
+  const lattice = honeycomb(A, 27, 27).filter(([x, y]) => Math.hypot(x, y) < 27), nine = q => inPore(q[0], q[1], 1), three = q => !nine(q) && inPore(q[0], q[1], 1, true);
+  const p = lattice.filter(q => !nine(q) && !three(q)).map(([x, y]) => [x, y, 0, 'C']), extra = lattice.filter(three).map(([x, y]) => [x, y, 0, 'X']);
+  const kinds = { C: ['soot', .40], X: ['purple', .52] }, all = p.concat(extra);
+  const sheet = stage.add(...pack(p, bondsOf(p, () => 1.6), kinds, .15, shade(p, kinds)), { reach: 12, grow: .86 });
+  const spare = stage.add(new Float32Array(0), null, { live: true }), gas = stage.add(new Float32Array(0), null, { live: true }), rnd = dice(23);
+  const ties = bondsOf(all, () => 1.6).filter(([i, j]) => all[i][3] !== all[j][3]);
+  const pore = { want: 0, now: 0 }, fly = []; let next = 0, count = 0, leak = 0;
+
+  const lift3 = () => {                                  // the three atoms that make the difference
+    const s = ease(0, 1, pore.now), up = 7 * s * s, size = 1 - s, pos = q => [q[0] * (1 + .25 * s), q[1] * (1 + .25 * s), up, q[3]];
+    if (size < .01) { stage.fill(spare.a, new Float32Array(0)); stage.fill(spare.s, new Float32Array(0)); return; }
+    const k = { X: ['purple', .52 * size], C: ['soot', .15] }, q = extra.map(pos), whole = all.map(a => a[3] === 'X' ? pos(a) : a), [a] = pack(q, [], k, 0);
+    stage.fill(spare.a, a); stage.fill(spare.s, pack(whole, s < .5 ? ties : [], { X: k.X, C: kinds.C }, .15 * (1 - 2 * Math.min(.5, s)))[1]);
+  };
+  const launch = t => { const co2 = count++ % 2 === 0, w = rnd() * 6.28; fly.push({ t, co2, a: [Math.cos(w) * 9, Math.sin(w) * 9], b: [Math.cos(w + 2.4) * 8, Math.sin(w + 2.4) * 8], w: [rnd() * 9, rnd() * 9], goes: co2 ? 1 : null }); };
+  const TIME = 5.4, EVERY = 1.6, HIGH = 15;
+  const cast = t => {
+    const out = [], mol = []; while (fly.length && t - fly[0].t > TIME) fly.shift();
+    for (const g of fly) {
+      const u = (t - g.t) / TIME, v = 1 - 2 * u; if (g.goes === null && u > .38) g.goes = pore.now > .5 && leak++ % 3 === 0 ? 1 : 0;     // twelve missing: one N2 for every three CO2
+      const far = ease(0, 1, Math.abs(v)), h = g.goes ? HIGH * v : Math.sqrt(3.3 * 3.3 + (HIGH * v) ** 2), side = v > 0 ? g.a : g.b, size = ease(0, .09, u) * ease(1, .91, u), up = ease(9, 2.5, Math.abs(h)) * (g.goes ? 1 : .35);
+      const d = V3.norm([Math.sin(t * .6 + g.w[0]) * (1 - up), Math.cos(t * .5 + g.w[1]) * (1 - up), Math.sin(t * .45 + g.w[0] * 2) * (1 - up) + up]);
+      gasAtoms(out, side[0] * far, side[1] * far, h, d, g.co2, size); if (Math.abs(h) < 14) mol.push(side[0] * far, side[1] * far, h, 1.5 * size);
+    }
+    stage.fill(gas.a, new Float32Array(out)); stage.mol = new Float32Array(mol.slice(0, 96));
+  };
+  return {
+    stage, open(yes) { pore.want = yes ? 1 : 0; if (calm) pore.now = pore.want; },
+    frame(t, dt) {
+      if (calm) { if (!fly.length) { launch(-2.55); launch(-1.5); } t = 0; } else { while (next < t) { launch(next); next += EVERY; } pore.now += Math.sign(pore.want - pore.now) * Math.min(Math.abs(pore.want - pore.now), dt / .9); }
+      lift3(); cast(t);
+      const yaw = .35 + (calm ? 0 : .10 * Math.sin(t * .16)), v = { yaw, pitch: .78, dist: 54.5 * Math.max(1, 1.02 / (stage.asp || 1)) };
+      stage.draw({ ...orbit(v, [0, 0, 1.3]), fov: 26, near: 14, far: 110 }, t);
+    }
+  };
+}
+
+/* ---------- structures: six models, to scale. Same geometry as the Blender files ---------- */
+[[.02, .03, .14], [.015, .09, .29], [.01, .25, .38], [.10, .52, .40], [.85, .56, .08], [1, .72, .25]].forEach((c, i) => LOOK['stack' + i] = [...c, .2]);
+const turn = (x, y, deg) => { const c = Math.cos(deg * Math.PI / 180), s = Math.sin(deg * Math.PI / 180); return [x * c - y * s, x * s + y * c]; };
+const same = (a, b) => a === b ? 1.6 : 0;
+/* inside a regular polygon whose sides are r from the centre */
+const within = (x, y, sides, r, deg) => { for (let k = 0; k < sides; k++) { const a = (deg + 360 * k / sides) * Math.PI / 180; if (x * Math.cos(a) + y * Math.sin(a) > r + 1e-6) return false; } return true; };
+
+/* C60: an icosahedron with its corners cut off. Bonds 1.45 A round a pentagon, 1.40 A between two hexagons */
+function ball() {
+  const g = (1 + Math.sqrt(5)) / 2, edge = 2 * 1.45 + 1.40, v = [], atoms = [], faces = [];
+  for (const s of [-1, 1]) for (const t of [-g, g]) for (const q of [[0, s, t], [s, t, 0], [t, 0, s]]) v.push(q.map(c => c * edge / 2));
+  v.forEach((q, i) => {
+    const near = v.filter((w, k) => k !== i && Math.hypot(...V3.sub(w, q)) < edge * 1.01), n = V3.norm(q), a = V3.sub(near[0], q), u = V3.norm(V3.add(a, n, -V3.dot(a, n))), w = V3.cross(n, u);
+    const angle = b => Math.atan2(V3.dot(V3.sub(b, q), w), V3.dot(V3.sub(b, q), u)); near.sort((b, c) => angle(b) - angle(c));
+    faces.push(near.map((_, k) => atoms.length + k)); for (const b of near) atoms.push(V3.add(q, V3.sub(b, q), 1.45 / edge));
+  });
+  return [atoms, faces];
+}
+/* a random orientation: returns a function that turns a point */
+function tumble(rnd) {
+  const a = Math.sqrt(1 - rnd()), b = Math.sqrt(1 - a * a), s = rnd() * 6.2832, t = rnd() * 6.2832, x = a * Math.sin(s), y = a * Math.cos(s), z = b * Math.sin(t), w = b * Math.cos(t);
+  const m = [[1 - 2 * (y * y + z * z), 2 * (x * y - z * w), 2 * (x * z + y * w)], [2 * (x * y + z * w), 1 - 2 * (x * x + z * z), 2 * (y * z - x * w)], [2 * (x * z - y * w), 2 * (y * z + x * w), 1 - 2 * (x * x + y * y)]];
+  return p => m.map(r => V3.dot(r, p));
+}
+
+const MODELS = {
+  graphene() {
+    const z = (x, y) => 2.6 * Math.sin(2 * Math.PI * (x + .35 * y) / 62 + .5) + .8 * Math.sin(2 * Math.PI * (x * .4 - y) / 48);
+    const [p, b] = trim(honeycomb(A, 38, 38).filter(([x, y]) => within(x, y, 6, 27.5, 30)).map(([x, y]) => [x, y, 0, 'C']), () => 1.6); for (const q of p) q[2] = z(q[0], q[1]);
+    return { p, b, kinds: { C: ['graphite', .40] }, stick: .15, from: [.45, -1, .55] };
+  },
+  moire() {                                              // a 6,7 pair: the smallest twist angle near 5 degrees that repeats exactly
+    const m = 6, n = 7, deg = Math.acos((m * m + 4 * m * n + n * n) / (2 * (m * m + m * n + n * n))) * 180 / Math.PI, g = 4 * Math.PI / (Math.sqrt(3) * A);
+    const wave = [30, 90, 150].map(t => { const c = [g * Math.cos(t * Math.PI / 180), g * Math.sin(t * Math.PI / 180)], u = turn(...c, deg / 2), l = turn(...c, -deg / 2); return [u[0] - l[0], u[1] - l[1]]; });
+    const all = []; for (const [z, s, k] of [[0, -1, 'low'], [GAP, 1, 'up']]) for (const [x, y] of honeycomb(A, 74, 74)) { const [u, v] = turn(x, y, s * deg / 2); if (within(u, v, 6, 42, 30)) all.push([u, v, z, k]); }
+    const [p, b] = trim(all, same), kinds = {}; for (let k = 0; k < 6; k++) kinds[k] = ['stack' + k, .46];
+    for (const q of p) { const r = wave.reduce((s, w) => s + Math.cos(q[0] * w[0] + q[1] * w[1]), 0); q[3] = Math.max(0, Math.min(5, Math.floor((r + 1.5) / 4.5 * 6))); }   // 0 staggered, 5 atom on atom
+    return { p, b, kinds, stick: .24, from: [0, -.42, 1], lim: [.35, 1.5] };
+  },
+  peapod() {                                             // a (10,10) tube with a window cut in the wall
+    const round = 10 * 3 * CC, R = round / (2 * Math.PI), rnd = dice(5), all = [];
+    for (let [x, s] of honeycomb(A, 34, round / 2 + 4)) {
+      x += .3; s += .2; if (Math.abs(x) >= 32 || s < -round / 2 || s >= round / 2) continue;
+      const y = R * Math.cos(s / R), z = R * Math.sin(s / R), up = Math.atan2(z, -y) * 180 / Math.PI, open = Math.max(0, Math.min(1, (x + 14) / 16));
+      if (!(open > 0 && up > 35 - 75 * open && up < 35 + 75 * open)) all.push([x, y, z, 'tube']);
+    }
+    for (let k = 0; k < 6; k++) { const t = tumble(rnd); for (const a of ball()[0]) { const q = t(a); all.push([q[0] + (k - 2.5) * 10, q[1], q[2], 'ball']); } }
+    const [p, b] = trim(all, same);
+    return { p, b, kinds: { tube: ['graphite', .36], ball: ['gold', .36] }, stick: .15, from: [.55, -1, .45] };
+  },
+  buckyball() {
+    const [atoms, faces] = ball(), p = atoms.map(q => [...q, 'C']);
+    const panes = faces.map(f => { const pts = f.map(i => atoms[i].map(c => c * .985)), c = pts.reduce((a, b) => V3.add(a, b, .2), [0, 0, 0]); return { pts, c, n: V3.norm(c), rgba: [1, .17, .012, .56], glow: .30 }; });
+    return { p, b: bondsOf(p, () => 1.6), kinds: { C: ['graphite', .42] }, stick: .16, panes, from: [.5, -1, .35] };
+  },
+  membrane() {                                           // Jiang, Cooper & Dai, Nano Lett. 2009, 9, 4019: ten atoms out, the rim closed with 4 N and 4 H
+    const per = 6 * A, q3 = Math.sqrt(3), R = 31, sx = -A / 2 + per / 4, sy = per * q3 / 4, cent = [], H = [], rnd = dice(3); let all = [];
+    for (let i = -8; i <= 8; i++) for (let j = -8; j <= 8; j++) { const c = [A / 2 + (i + j / 2) * per + sx, j * per * q3 / 2 + sy]; if (within(c[0], c[1], 6, R - 6, 30)) cent.push(c); }
+    for (const [x0, y0] of honeycomb(A, R + 24, R + 24)) {
+      const x = x0 + sx, y = y0 + sy; if (!within(x, y, 6, R, 30)) continue; let kind = 'C';
+      for (const c of cent) {
+        const dx = x - c[0], dy = y - c[1], ax = Math.abs(dx), ay = Math.abs(dy);
+        if (Math.min(Math.hypot(dx - A / 2, dy), Math.hypot(dx + A / 2, dy)) < CC * 1.05) kind = '';
+        else if (Math.abs(ax - A / 2) < .1 && Math.abs(ay - 2 * CC) < .1) kind = 'N';
+        else if (Math.abs(ax - 1.5 * A) < .1 && Math.abs(ay - CC) < .1) H.push([x - Math.sign(dx) * 1.09 * q3 / 2, y - Math.sign(dy) * 1.09 / 2, 0, 'H']);
+      }
+      if (kind) all.push([x, y, 0, kind]);
+    }
+    const cut = (a, b) => a === 'H' && b === 'H' ? 0 : a === 'H' || b === 'H' ? 1.2 : 1.6; let [p, b] = trim(all.concat(H), cut, k => k === 'H'); const placed = [];
+    const put = (kind, c, t) => {
+      const n = p.length; placed.push(c);
+      if (kind === 'CH4') { p.push([...c, 'CH4']); [[1, 1, 1], [1, -1, -1], [-1, 1, -1], [-1, -1, 1]].forEach((d, i) => { p.push([...V3.add(c, t(d), 1.09 / q3), 'h']); b.push([n, n + 1 + i]); }); }
+      else { const d = t([0, 0, .37]); p.push([...V3.add(c, d), 'H2'], [...V3.add(c, d, -1), 'H2']); b.push([n, n + 1]); }
+    };
+    cent.forEach((c, i) => { if (i % 3 === 1) put('H2', [...c, rnd() - .5], ([, , z]) => [0, .95 * z, .312 * z]); });
+    for (const [kind, many, lo, hi] of [['CH4', 15, 4.5, 15], ['H2', 9, 4, 15], ['H2', 14, -15, -4]])
+      for (let n = many, k = 0; n && k < 9000; k++) { const c = [(rnd() - .5) * 2.2 * R, (rnd() - .5) * 2 * R, lo + rnd() * (hi - lo)]; if (within(c[0], c[1], 6, R - 3, 30) && placed.every(q => Math.hypot(...V3.sub(c, q)) > 4.6)) { put(kind, c, tumble(rnd)); n--; } }
+    return { p, b, kinds: { C: ['graphite', .42], N: ['blue', .46], H: ['white', .32], CH4: ['amber', .95], h: ['white', .62], H2: ['cyan', .68] }, stick: .16, from: [.30, -1, .86] };
+  },
+  heterostructure() {
+    const all = [], z = GAP + 1.56;
+    for (const [x, y, s] of honeycomb(2.504, 40, 40)) if (within(x, y, 6, 31, 0)) all.push([x, y, -GAP, s ? 'N' : 'B']);
+    for (const [x, y] of honeycomb(A, 30, 30)) if (within(x, y, 6, 22.5, 0)) all.push([x, y, 0, 'C']);
+    for (const [x, y0, s] of honeycomb(3.16, 30, 30)) { const y = y0 + 3.16 / Math.sqrt(3); if (within(x, y, 3, 9.6, 90)) s ? all.push([x, y, z, 'Mo']) : all.push([x, y, z - 1.56, 'S'], [x, y, z + 1.56, 'S']); }
+    const [p, b] = trim(all, (a, c) => { const k = [a, c].sort().join(''); return k === 'BN' || k === 'CC' ? 1.6 : k === 'MoS' ? 2.6 : 0; });
+    return { p, b, kinds: { B: ['rose', .40], N: ['blue', .40], C: ['graphite', .50], Mo: ['violet', .75], S: ['yellow', .58] }, stick: .17, from: [.35, -1, .60] };
+  },
+};
+
+const NIGHT = { key: [1.75, 1.66, 1.54], blue: [.40, .82, 1.32], warm: [1.9, .95, .52], fill: [.14, .17, .22], sky: [.030, .042, .064], ground: [.012, .018, .030], expo: 1.0 };
+
+function modelScene(canvas, first, onscale) {
+  const stage = new Stage(canvas, { pixels: 1.6e6, back: [[.024, .030, .044], [.046, .136, .220]], glow: [.5, .52, 1.95, 1.95], light: NIGHT, fog: [.030, .066, .106, .62], fogd: [1, 2] }), made = {}, FOV = 24;
+  const v = { yaw: 0, pitch: 0, dist: 1, spin: 0, idle: 9, held: false }; let now = null, wait = null, bar = 0;
+  const load = name => made[name] || (made[name] = (() => {
+    const m = MODELS[name](), reach = Math.max(...m.p.map(q => Math.hypot(q[0], q[1], q[2]))); const batch = stage.add(...pack(m.p, m.b, m.kinds, m.stick, shade(m.p, m.kinds)), { reach, hide: true, grow: 0 });
+    const rim = {}; for (const q of m.p) { const k = Math.round(q[2] / 2), r = Math.hypot(q[0], q[1]) + m.kinds[q[3]][1]; rim[k] = Math.max(rim[k] || 0, r); }
+    return { ...m, batch, rim: Object.entries(rim).map(([k, r]) => [k * 2, r]) };
+  })());
+  const swap = name => { if (now) now.batch.hide = true; now = load(name); now.batch.hide = false; now.batch.grow = calm ? 1 : 0; v.yaw = Math.atan2(now.from[0], -now.from[1]); v.pitch = Math.asin(V3.norm(now.from)[2]); v.lim = now.lim || [-1.45, 1.45]; v.spin = 0; v.idle = 9; };
+  /* the distance at which the model stays inside the picture whichever way round it is turned */
+  const fit = () => {
+    const ty = Math.tan(FOV * Math.PI / 360) * .90, tx = ty * (stage.asp || 1.3) * 1.03, s = Math.sin(v.pitch), c = Math.cos(v.pitch); let d = 0;
+    for (const [z, r] of now.rim) for (let k = 0; k <= 12; k++) { const f = k * Math.PI / 12 - Math.PI / 2, a = r * Math.sin(f); d = Math.max(d, z * s - a * c + Math.max(r * Math.cos(f) / tx, Math.abs(a * s + z * c) / ty)); }
+    return d;
+  };
+  swap(first);
+  return {
+    stage, view: v, get model() { return now; }, get fast() { return v.held || Math.abs(v.spin) > .35 || !!wait || now.batch.grow < 1; },
+    pick(name) { if (calm) swap(name); else wait = name; },
+    frame(t, dt) {
+      const b = now.batch;
+      if (wait) { b.grow = Math.max(0, b.grow - dt * 3.4); if (b.grow === 0) { swap(wait); wait = null; } } else if (b.grow < 1) now.batch.grow = Math.min(1, b.grow + dt / 1.1);
+      v.idle += dt; if (!v.held) { const rest = calm || v.idle < 2.5 ? 0 : .13; v.spin += (rest - v.spin) * Math.min(1, dt * 2.2); v.yaw += v.spin * dt; }
+      v.dist = fit(); stage.panes = now.panes || [];
+      /* the first batch lends its growth to the glass */
+      stage.batches.sort((x, y) => (x === now.batch ? -1 : 0) - (y === now.batch ? -1 : 0));
+      const c = orbit(v), far = b.reach + 25; stage.opt.fogd = [v.dist + b.reach * .15, v.dist + b.reach * 1.5]; stage.draw({ ...c, fov: FOV, near: Math.max(1, v.dist - far), far: v.dist + far }, t);
+      const px = canvas.clientHeight / 2 / Math.tan(FOV * Math.PI / 360) / v.dist; if (px !== bar) { bar = px; if (onscale) onscale(px); }
+    }
+  };
+}
+
+/* ---------- the page ---------- */
+const $ = (q, box = document) => box.querySelector(q), all = (q, box = document) => [...box.querySelectorAll(q)];
+
+show($('.hero canvas'), () => heroScene($('.hero canvas')));
+
+{ /* Fig. 1: nine atoms out, or twelve */
+  const fig = $('#fig1'), c = $('canvas', fig); let open = false;
+  const live = show(c, () => { const s = poreScene(c); s.open(open); return s; });
+  for (const b of all('.switch button', fig)) b.addEventListener('click', () => {
+    open = b.dataset.n === '12'; fig.classList.toggle('twelve', open); if (live.scene) { live.scene.open(open); live.paint(); }
+    for (const q of all('.switch button', fig)) q.setAttribute('aria-pressed', q === b);
+    for (const q of all('.state', fig)) q.classList.toggle('on', q.dataset.n === b.dataset.n);
+  });
+}
+
+{ /* the six structures */
+  const band = $('#structures'), c = $('.viewer canvas', band), bar = $('.scale i', band), unit = $('.scale span', band), items = all('.shelf li', band); let name = 'graphene';
+  const scale = px => { const long = [1, 2, 5, 10, 20, 50].filter(l => l * px <= 130).pop() || 1; bar.style.width = long * px + 'px'; unit.textContent = long < 10 ? long + ' Å' : long / 10 + ' nm'; };
+  const live = show(c, self => { const s = modelScene(c, name, scale); turntable(c, s.view, () => self.paint()); return s; });
+  const mark = () => { for (const li of items) { const on = li.dataset.model === name; li.classList.toggle('on', on); $('button', li).setAttribute('aria-expanded', on); if (on) c.setAttribute('aria-label', $('button', li).textContent + ', 3D model. The arrow keys turn it.'); } };
+  for (const li of items) $('button', li).addEventListener('click', () => { name = li.dataset.model; mark(); if (live.scene) { live.scene.pick(name); live.paint(); } });
+  mark();
+}
 </script>
 </body>
 </html>
